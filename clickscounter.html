@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Click Counter</title>
+  <style>
+    body { font-family: Arial; text-align: center; margin-top: 50px; }
+    button { padding: 20px 40px; font-size: 24px; }
+    #rating { margin-top: 20px; font-size: 20px; color: green; }
+  </style>
+</head>
+<body>
+  <h1>Click Counter</h1>
+  <button id="clickBtn">Click Me!</button>
+  <p>Clicks: <span id="count">0</span></p>
+  <p id="rating">Rating: 0/5</p>
+
+  <script>
+    let count = 0;
+
+    function getRating(c) {
+      if(c < 10) return "★☆☆☆☆";
+      else if(c < 20) return "★★☆☆☆";
+      else if(c < 30) return "★★★☆☆";
+      else if(c < 50) return "★★★★☆";
+      else return "★★★★★";
+    }
+
+    document.getElementById('clickBtn').addEventListener('click', () => {
+      count++;
+      document.getElementById('count').innerText = count;
+      document.getElementById('rating').innerText = "Rating: " + getRating(count);
+    });
+  </script>
+</body>
+</html>
